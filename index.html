@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FaustZero.One Design System | Fauzi Ramadaniza</title>
+<meta name="description" content="FaustZero.One design system by Fauzi Ramadaniza (faustzero1): black screen, white mono text, one red. Tokens, components and marks for a zero-JS site and an Alpine Linux dwm rice.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%B1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/fz.css">
+<link rel="stylesheet" href="css/guide.css">
+</head>
+<body class="fz">
+<div class="fz-page">
+<header class="fz-sys"><h1>FAUSTZERO.ONE // DESIGN SYSTEM</h1>[ <span class="fz-st">v2026.10</span> ]
+&gt; Black screen, white mono text, one red.
+&gt; Tokens, components and marks for the site and the rice.
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+<hr class="fz-rule">
+<nav class="fz-nav"><a href="https://faustzero.one/">./index</a> <a href="#doctrine">./DOCTRINE</a> <a href="#tokens">./TOKENS</a> <a href="#components">./COMPONENTS</a> <a href="#marks">./MARKS</a> <a href="#use">./USE</a> <a href="https://github.com/faustzero1/fz-design">./SOURCE</a></nav>
+<hr class="fz-rule">
+<main>
+<section id="doctrine">
+<h2 class="fz-hex"><span class="n">0x01.</span> DOCTRINE</h2>
+<p>Black screen, white mono text, one red. FaustZero.One is the personal operating system of Fauzi Ramadaniza (faustzero1): a static, zero-JavaScript site and an Alpine Linux + dwm desktop that share one look. Build everything as if it had to run on a ThinkPad over a bad connection: plain HTML, plain CSS, system fonts, nothing that isn&#39;t needed.</p>
+<ul>
+<li><strong>Suckless first.</strong> No frameworks, no JS for presentation, no web fonts on the site (<code>mono</code> is a system stack), no images unless they carry content. A page should be a few KB.</li>
+<li><strong>One accent.</strong> <code>faust-red</code> is the only hue. Everything else is <code>void</code>, greys and <code>fg</code>.</li>
+<li><strong>The terminal is the metaphor.</strong> Paths for nav, <code>&#62;</code> for lines of output, <code>&#47;&#47;</code> for comments, hex for section numbers, brackets for versions.</li>
+<li><strong>Square and flat.</strong> <code>radius-none</code>, no shadows, no gradients, no blur. Separate with <code>border-hair</code> lines, not fills.</li>
+</ul>
+</section>
+<section id="content">
+<h2 class="fz-hex"><span class="n">0x02.</span> CONTENT FUNDAMENTALS</h2>
+<p>Voice is an operator&#39;s log: first person, short declaratives, present tense, no filler. English for the site. Headings are UPPERCASE; body is sentence case.</p>
+<p>Patterns, quoted from the live site:</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Example</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version tag</td>
+<td><code>[ v2026.01 ]</code></td>
+<td>Brackets with spaces, version in <code>faust-red</code> bold, <code>vYYYY.MM</code>.</td>
+</tr>
+<tr>
+<td>Role line</td>
+<td><code>&#62; Alpine Linux Operator | INTJ-T</code></td>
+<td><code>&#62;</code> prefix, ends with a period unless it is a list of tags.</td>
+</tr>
+<tr>
+<td>Comment</td>
+<td><code>&#47;&#47; Keep Moving Forward.</code></td>
+<td><code>&#47;&#47;</code> prefix, <code>dim</code>. The motto is always this line.</td>
+</tr>
+<tr>
+<td>Nav</td>
+<td><code>.&#47;index .&#47;POST .&#47;PROJECT</code></td>
+<td>Relative paths; page names UPPERCASE.</td>
+</tr>
+<tr>
+<td>Section</td>
+<td><code>0x01. SYSTEM HALT (2022)</code></td>
+<td>Hex counter, period, UPPERCASE title.</td>
+</tr>
+<tr>
+<td>Post meta</td>
+<td><code>Date: 2026-01-19 | Category: Life</code></td>
+<td>ISO dates, one category, pipes as separators.</td>
+</tr>
+<tr>
+<td>Empty state</td>
+<td><code>Current directory listing...</code> &#47; <code>Select a navigation node above to execute.</code></td>
+<td>Speak like the system, not like a marketer.</td>
+</tr>
+<tr>
+<td>Seal</td>
+<td><code>Focus | We&#39;re All Gonna Make It Brah! 🔱</code></td>
+<td>The only casual line and the only emoji.</td>
+</tr>
+</tbody>
+</table>
+<p>Emoji: none, except 🔱 (favicon and seal). Exclamation marks: only in the seal.</p>
+</section>
+<section id="visual">
+<h2 class="fz-hex"><span class="n">0x03.</span> VISUAL FOUNDATIONS</h2>
+<p><strong>Color.</strong> Ground is always <code>void</code> (#000). Text is <code>fg</code>. Secondary text is <code>ash</code>; the site&#39;s own <code>dim</code> (#666) is kept for comments, link underlines and borders but only reads 3.66:1, so do not set small body copy in it. <code>rule</code> is for decorative hairlines only. <code>raised</code> is a hover&#47;code fill, used rarely. <code>faust-red</code> marks: the identity rail, the version, hover, the active tag or pane, <code>::selection</code>. On any red fill, text is <code>on-red</code>. <code>ok</code> is only for passing statuses and always comes with the word.</p>
+<p><strong>Contrast on <code>void</code>:</strong> <code>fg</code> 18.1:1 · <code>ash</code> 6.0:1 · <code>ok</code> 7.7:1 · <code>faust-red</code> 5.3:1 · <code>dim</code> 3.66:1 (borders and 24px+ only) · <code>on-red</code> on <code>faust-red</code> 5.3:1. Focus ring: 2px solid <code>fg</code>, offset 2px.</p>
+<p><strong>Type.</strong> Two families, two surfaces:</p>
+<ul>
+<li><code>mono</code> — Courier New system stack. The website. Styles <code>title</code>, <code>body</code>, <code>small</code>, <code>seal</code>. Base 16px &#47; 1.4, <code>-webkit-font-smoothing: none</code>.</li>
+<li><code>term</code> — JetBrains Mono (shipped, OFL). The rice and terminal-chrome components: <code>wordmark</code>, <code>code</code>, <code>bar</code>, <code>label</code>. On the website, use it only inside Pane, TagBar, ModeLine, BootLog and CommandButton.</li>
+</ul>
+<p>Headings are bold, UPPERCASE, letter-spacing −0.05em, and only 1.2rem: hierarchy comes from case and rules, not size. The <code>wordmark</code> is the opposite: wide-tracked (0.35em) red caps.</p>
+<p><strong>Layout.</strong> One centered column, <code>measure-body</code> (70ch), page padding <code>space-3</code>. Page order: SysHeader → <code>&#60;hr&#62;</code> → NavPath → <code>&#60;hr&#62;</code> → main → <code>&#60;hr&#62;</code> → Footer pinned to the bottom. One breakpoint, <code>bp-mobile</code> (600px): nav stacks, padding drops to <code>space-2</code>. Spacing only from <code>space-1</code>…<code>space-4</code>.</p>
+<p><strong>Borders.</strong> <code>border-hair</code> for <code>&#60;hr&#62;</code> (<code>dim</code> at <code>opacity-rule</code>), link underlines and panes; <code>border-rail</code> (2px) for the red identity rail and active states.</p>
+<p><strong>Motion.</strong> One transition: 0.1s on link&#47;button hover. Nothing animates on load. Respect <code>prefers-reduced-motion</code>.</p>
+<p><strong>States.</strong> Hover = invert to <code>faust-red</code> fill + <code>on-red</code> text. Current page = 2px red underline. Active pane&#47;tag = red border or underline. Disabled = <code>dim</code> text, no fill.</p>
+<p><strong>Imagery.</strong> Rare. Photos go grayscale with raised contrast (<code>filter: grayscale(1) contrast(1.2)</code>), served as files, never base64-inlined. The mountain mark and lockup (Marks) are for wallpapers, splash screens and merch, not the site header — the SysHeader text block is the site&#39;s logo.</p>
+</section>
+<section id="iconography">
+<h2 class="fz-hex"><span class="n">0x04.</span> ICONOGRAPHY</h2>
+<p>No icon set. Use ASCII and a few Unicode glyphs in the text color: <code>&#62;</code> <code>&#47;&#47;</code> <code>.&#47;</code> <code>[ ]</code> <code>|</code> <code>→</code> <code>↗</code> <code>↑</code> <code>*</code> <code>!!</code>. The favicon is 🔱. The mountain mark and lockup have vector masters in Marks since v2026.10 (<code>mark-rocky.svg</code>, <code>lockup-rocky.svg</code>); use those and never trace a new one on the fly.</p>
+</section>
+<section id="dont">
+<h2 class="fz-hex"><span class="n">0x05.</span> DON'T</h2>
+<ul>
+<li>Don&#39;t use warm off-white (#e9e6dc), orange-red (#ff3b1f) or Arial Black: that is a different brand.</li>
+<li>Don&#39;t add sticky&#47;blurred headers, hero sections, card grids, or giant display type.</li>
+<li>Don&#39;t inline images as base64 or ship JS for styling.</li>
+<li>Don&#39;t introduce a second accent color, rounded corners or shadows.</li>
+</ul>
+</section>
+<section id="v2026-10">
+<h2 class="fz-hex"><span class="n">0x06.</span> V2026.10: THE PRIMARY SITE LOOK</h2>
+<p>Chosen as the primary system on 2026-10-27. Everything above still holds; this adds the ending every page shares.</p>
+<ul>
+<li><strong>Page order.</strong> SysHeader, <code>&#60;hr&#62;</code>, NavPath, <code>&#60;hr&#62;</code>, main, <code>&#60;hr&#62;</code>, SignatureFooter. The version tag reads <code>[ v2026.10 ]</code>.</li>
+<li><strong>SignatureFooter.</strong> The fz1.space manifesto in Fauzi&#39;s own words, <code>ash</code> at 13px, <code>CTRL + S</code> in a <code>kbd</code> box, then the Lockup.</li>
+<li><strong>Lockup.</strong> <code>lockup-rocky.svg</code> centered, <code>FAUSTZERO.ONE</code> in the <code>wordmark</code> style and <code>faust-red</code>, <code>Keep Moving Forward.</code> in <code>ash</code>. It is the site&#39;s closing signature, the same lockup as the rice. The mountain now has vector masters in Marks; keep the rocky line.</li>
+<li><strong>One screen on desktop, never cramped.</strong> The homepage, footer included, fits every desktop from 1366x768 to 2560x1440 without scrolling. Keep the homepage main short (<code>Current directory listing...</code> plus the three latest posts). Whitespace scales with screen height instead of jumping between fixed sizes: the gap around each <code>&#60;hr&#62;</code> and above the Lockup is <code>clamp(14px, 10.9vh - 74px, 40px)</code> (14px on a 768px laptop, 24px at 900px, 36px at 1006px, 40px at 1080px and up), and the ridge is <code>clamp(340px, 60vh - 100px, 500px)</code> wide. The spare height goes into those gaps, so no single empty band forms above the footer and the top never feels squeezed. Phones scroll.</li>
+<li><strong>Generator.</strong> The site is built by <code>fzg</code> (POSIX sh + lowdown) from Markdown in the 2022 fz1.space post format.</li>
+</ul>
+</section>
+<section id="tokens">
+<h2 class="fz-hex"><span class="n">0x07.</span> TOKENS</h2>
+<p>Source of truth: <a href="tokens/tokens.json">tokens/tokens.json</a>. Load <a href="css/tokens.css">css/tokens.css</a> to get every token as a CSS variable.</p>
+<h3 id="color-theme-void">Color · theme void</h3>
+<table>
+<thead>
+<tr>
+<th>token</th>
+<th>value</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="sw" style="background:#000000"></span><code>void</code></td>
+<td>#000000</td>
+<td>Page and terminal background (site --b). Pure black, never #0a0a0a or warm off-black.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#111111"></span><code>raised</code></td>
+<td>#111111</td>
+<td>Hover row, code block and inactive-pane fill on void. Use sparingly: borders separate things here, fills do not.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#333333"></span><code>rule</code></td>
+<td>#333333</td>
+<td>Decorative hairlines only: &#60;hr&#62; (site draws #666 at 50% on black, which renders as this), table row lines. Not for control borders — 1.6:1 on void.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#666666"></span><code>dim</code></td>
+<td>#666666</td>
+<td>Site --d: link underline, <code>&#47;&#47;</code> comments, footer text, inactive pane border. 3.66:1 on void — passes for borders and text 24px+, FAILS AA for small body text (kept exact from the live site). For small secondary text use <code>ash</code>.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#8a8a8a"></span><code>ash</code></td>
+<td>#8a8a8a</td>
+<td>AA-safe secondary text on void and raised (6.0:1 &#47; 5.4:1): dates, meta lines, status-bar readouts, taglines. Added to fix <code>dim</code>&#39;s small-text contrast.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#eeeeee"></span><code>fg</code></td>
+<td>#eeeeee</td>
+<td>Site --f: all primary text and link text on void (18.1:1) and raised. Also the fill of the command button.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#ff0011"></span><code>faust-red</code></td>
+<td>#ff0011</td>
+<td>Highlight Accent F01 Represent fz1  aka Faust Zero One aka faustzero1 (me) Site --a. The one accent: the 2px identity rail, version tags, link hover fill, active pane border, active dwm tag, ::selection. 5.3:1 on void — fine as text. Never more than one red element per eyeful; never a second accent hue.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#000000"></span><code>on-red</code></td>
+<td>{void} #000000</td>
+<td>Text on a faust-red fill (link hover, ::selection, NORMAL mode badge, button hover). 5.3:1.</td>
+</tr>
+<tr>
+<td><span class="sw" style="background:#8ca47e"></span><code>ok</code></td>
+<td>#8ca47e</td>
+<td>OpenRC-style <code>[ ok ]</code> status and passing checks only, on void (7.7:1). Always paired with the word, never color alone. Failure uses <code>faust-red</code> with <code>!!</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="type">Type</h3>
+<table>
+<thead>
+<tr>
+<th>family</th>
+<th>stack</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mono</code></td>
+<td>"Courier New", Courier, "Liberation Mono", monospace</td>
+</tr>
+<tr>
+<td><code>term</code></td>
+<td>"JetBrains Mono", "DejaVu Sans Mono", monospace</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>style</th>
+<th>family</th>
+<th>size &#47; line</th>
+<th>weight</th>
+<th>tracking</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>title</code></td>
+<td><code>mono</code></td>
+<td>1.2rem &#47; 1.2</td>
+<td>700</td>
+<td>-0.05em</td>
+<td>h1 and h2 on the site, always UPPERCASE. Section heads are numbered in hex: <code>0x01. SYSTEM HALT (2022)</code>.</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td><code>mono</code></td>
+<td>16px &#47; 1.4</td>
+<td>400</td>
+<td>0</td>
+<td>All running text, nav links, the sys header block. Measure capped at <code>measure-body</code> (70ch).</td>
+</tr>
+<tr>
+<td><code>small</code></td>
+<td><code>mono</code></td>
+<td>0.85rem &#47; 1.4</td>
+<td>400</td>
+<td>0</td>
+<td>Footer and post meta (<code>Date: 2026-01-19 &#124; Category: Life</code>). Color <code>ash</code> (or the site&#39;s <code>dim</code> at its own risk).</td>
+</tr>
+<tr>
+<td><code>seal</code></td>
+<td><code>mono</code></td>
+<td>0.8rem &#47; 1.4</td>
+<td>400</td>
+<td>0</td>
+<td>The sign-off line under the footer, at opacity-seal.</td>
+</tr>
+<tr>
+<td><code>wordmark</code></td>
+<td><code>term</code></td>
+<td>20px &#47; 1</td>
+<td>700</td>
+<td>0.35em</td>
+<td>The spaced caps lockup from the rice: faust-red, UPPERCASE, under the mountain mark. Wallpapers, splash, merch.</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td><code>term</code></td>
+<td>14px &#47; 1.5</td>
+<td>400</td>
+<td>0</td>
+<td>Code blocks, terminal panes, prompts.</td>
+</tr>
+<tr>
+<td><code>bar</code></td>
+<td><code>term</code></td>
+<td>12px &#47; 1</td>
+<td>700</td>
+<td>0.04em</td>
+<td>dwm tag bar, vim mode line, status readouts.</td>
+</tr>
+<tr>
+<td><code>label</code></td>
+<td><code>term</code></td>
+<td>11px &#47; 1.2</td>
+<td>700</td>
+<td>0.12em</td>
+<td>Eyebrow labels and pane titles, UPPERCASE, in <code>ash</code> or <code>faust-red</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="space-radius-border-layout-opacity">Space, radius, border, layout, opacity</h3>
+<table>
+<thead>
+<tr>
+<th>token</th>
+<th>value</th>
+<th>usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>space-1</code></td>
+<td>0.5rem</td>
+<td>Nav gap on mobile, h1&#47;h2 bottom margin, seal top.</td>
+</tr>
+<tr>
+<td><code>space-2</code></td>
+<td>1rem</td>
+<td>Nav gap, sys rail inset (padding-left), paragraph spacing, mobile page padding.</td>
+</tr>
+<tr>
+<td><code>space-3</code></td>
+<td>1.5rem</td>
+<td>Page padding.</td>
+</tr>
+<tr>
+<td><code>space-4</code></td>
+<td>2rem</td>
+<td>&#60;hr&#62; vertical margin, footer top padding, post sign-off gap.</td>
+</tr>
+<tr>
+<td><code>radius-none</code></td>
+<td>0</td>
+<td>Everything: panes, buttons, code blocks.</td>
+</tr>
+<tr>
+<td><code>radius-dot</code></td>
+<td>50%</td>
+<td>Only the live status dot in a bar.</td>
+</tr>
+<tr>
+<td><code>border-hair</code></td>
+<td>1px</td>
+<td>Link underline, &#60;hr&#62;, pane border, bar bottom.</td>
+</tr>
+<tr>
+<td><code>border-rail</code></td>
+<td>2px</td>
+<td>The identity rail on the sys header (faust-red, left side), the active-tag underline, the active pane.</td>
+</tr>
+<tr>
+<td><code>measure-body</code></td>
+<td>70ch</td>
+<td>Max width of the page body. One column, centered.</td>
+</tr>
+<tr>
+<td><code>bp-mobile</code></td>
+<td>600px</td>
+<td>Single breakpoint: below it nav stacks vertically and page padding drops to space-2.</td>
+</tr>
+<tr>
+<td><code>opacity-rule</code></td>
+<td>0.5</td>
+<td>&#60;hr&#62; drawn in dim.</td>
+</tr>
+<tr>
+<td><code>opacity-seal</code></td>
+<td>0.6</td>
+<td>The footer seal line.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="components">
+<h2 class="fz-hex"><span class="n">0x08.</span> COMPONENTS</h2>
+<p>Plain CSS in <a href="css/fz.css">css/fz.css</a>, no JavaScript. Every specimen below is the real markup.</p>
+<ul class="toc">
+<li><a href="#c-SysHeader">SysHeader</a></li>
+<li><a href="#c-Lockup">Lockup</a></li>
+<li><a href="#c-NavPath">NavPath</a></li>
+<li><a href="#c-Link">Link</a></li>
+<li><a href="#c-PostHeader">PostHeader</a></li>
+<li><a href="#c-BootLog">BootLog</a></li>
+<li><a href="#c-CommandButton">CommandButton</a></li>
+<li><a href="#c-Footer">Footer</a></li>
+<li><a href="#c-SignatureFooter">SignatureFooter</a></li>
+<li><a href="#c-TagBar">TagBar</a></li>
+<li><a href="#c-Pane">Pane</a></li>
+<li><a href="#c-ModeLine">ModeLine</a></li>
+<li><a href="#c-Cover">Cover</a></li>
+</ul>
+<h3 id="c-SysHeader">SysHeader</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<header class="fz-sys"><h1>FAUSTZERO.ONE</h1>[ <span class="fz-st">v2026.01</span> ]
+&gt; Informatics Undergrad.
+&gt; Iron Lifter.
+&gt; Alpine Linux Operator | INTJ-T
+<span class="fz-cm">// Keep Moving Forward.</span></header>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;header class="fz-sys"&gt;&lt;h1&gt;FAUSTZERO.ONE&lt;/h1&gt;[ &lt;span class="fz-st"&gt;v2026.01&lt;/span&gt; ]
+&amp;gt; Informatics Undergrad.
+&amp;gt; Iron Lifter.
+&amp;gt; Alpine Linux Operator | INTJ-T
+&lt;span class="fz-cm"&gt;// Keep Moving Forward.&lt;/span&gt;&lt;/header&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>The identity block at the top of every page: a <code>faust-red</code> 2px rail, the name in <code>title</code>, a bracketed version, <code>&#62;</code> role lines and a <code>&#47;&#47;</code> motto.</p>
+<p><strong>Markup:</strong> <code>&#60;header class="fz-sys"&#62;</code> with <code>white-space: pre-wrap</code>, so line breaks in the source are the layout. Inside: <code>&#60;h1&#62;</code>, <code>[ &#60;span class="fz-st"&#62;vYYYY.MM&#60;&#47;span&#62; ]</code>, lines starting <code>&#38;gt;</code>, last line <code>&#60;span class="fz-cm"&#62;&#47;&#47; motto&#60;&#47;span&#62;</code>.</p>
+<p><strong>Consumer provides:</strong> the version string, 2–4 role lines, the motto.</p>
+<ul>
+<li>Do keep it on every page, identical; it is the site&#39;s logo.</li>
+<li>Do bump the version (<code>v2026.01</code>) when the site changes meaningfully.</li>
+<li>Don&#39;t add a second red element inside it besides the version.</li>
+<li>Don&#39;t swap the rail for a filled card or a rounded box.</li>
+</ul>
+<h3 id="c-Lockup">Lockup</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<div class="lockup"><img src="assets/marks/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;div class="lockup"&gt;&lt;img src="assets/marks/lockup-rocky.svg" alt="Mountain ridge with one red flank"&gt;&lt;p class="wm"&gt;FAUSTZERO.ONE&lt;/p&gt;&lt;p class="mt"&gt;Keep Moving Forward.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>The brand signature: the rocky mountain ridge (<code>lockup-rocky.svg</code>, grey ridges with one <code>faust-red</code> flank), the <code>wordmark</code> FAUSTZERO.ONE in <code>faust-red</code> under it, then the motto in <code>ash</code>. Centered. It ends every page as the last block of SignatureFooter, the same lockup as the dwm rice.</p>
+<p><strong>Markup:</strong> <code>&#60;div class="lockup"&#62;&#60;img src="img&#47;lockup-rocky.svg" alt="Mountain ridge with one red flank"&#62;&#60;p class="wm"&#62;FAUSTZERO.ONE&#60;&#47;p&#62;&#60;p class="mt"&#62;Keep Moving Forward.&#60;&#47;p&#62;&#60;&#47;div&#62;</code>.</p>
+<p><strong>Consumer provides:</strong> the SVG file from Marks (1.4 KB). No other text.</p>
+<ul>
+<li>Do keep it centered and last on the page.</li>
+<li>Do keep the ridge&#39;s broken, rocky line; never swap in a smooth or flat redraw.</li>
+<li>Don&#39;t use it as a page header or a background watermark; the SysHeader is the site&#39;s logo.</li>
+<li>Don&#39;t recolor the red flank or put it on a light ground.</li>
+</ul>
+<h3 id="c-NavPath">NavPath</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<nav class="fz-nav"><a href="#">./index</a> <a href="#" aria-current="page">./POST</a> <a href="#">./PROJECT</a> <a href="#">./RESOURCE</a> <a href="#">./CONTACT</a> <a href="#">./ABOUT</a></nav>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;nav class="fz-nav"&gt;&lt;a href="#"&gt;./index&lt;/a&gt; &lt;a href="#" aria-current="page"&gt;./POST&lt;/a&gt; &lt;a href="#"&gt;./PROJECT&lt;/a&gt; &lt;a href="#"&gt;./RESOURCE&lt;/a&gt; &lt;a href="#"&gt;./CONTACT&lt;/a&gt; &lt;a href="#"&gt;./ABOUT&lt;/a&gt;&lt;/nav&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>The site navigation, written as relative paths: <code>.&#47;index .&#47;POST .&#47;PROJECT .&#47;RESOURCE .&#47;CONTACT .&#47;ABOUT</code>.</p>
+<p><strong>Markup:</strong> <code>&#60;nav class="fz-nav"&#62;</code> of plain links, framed by an <code>&#60;hr class="fz-rule"&#62;</code> above and below. Set <code>aria-current="page"</code> on the current page — it swaps the dim underline for a 2px <code>faust-red</code> one.</p>
+<ul>
+<li>Do write labels as <code>.&#47;NAME</code>, page names UPPERCASE, <code>.&#47;index</code> lowercase.</li>
+<li>Do let it wrap; below <code>bp-mobile</code> it stacks.</li>
+<li>Don&#39;t add icons, a hamburger or a sticky header.</li>
+</ul>
+<h3 id="c-Link">Link</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<p>Website Source Code: <a href="#">Codeberg</a> | <a class="fz-link is-hover" href="#">GitHub (Mirror)</a></p>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;p&gt;Website Source Code: &lt;a href="#"&gt;Codeberg&lt;/a&gt; | &lt;a class="fz-link is-hover" href="#"&gt;GitHub (Mirror)&lt;/a&gt;&lt;/p&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>Inline link: <code>fg</code> text, 1px <code>dim</code> underline (a bottom border, not text-decoration); on hover the whole link inverts to a <code>faust-red</code> fill with <code>on-red</code> text in 0.1s.</p>
+<p><strong>Markup:</strong> any <code>&#60;a&#62;</code> inside <code>.fz</code>, or <code>class="fz-link"</code> elsewhere. Focus shows a 2px <code>fg</code> outline.</p>
+<ul>
+<li>Do use it for every link, nav included.</li>
+<li>Don&#39;t color resting links red; red is reserved for hover and the accent.</li>
+</ul>
+<h3 id="c-PostHeader">PostHeader</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<article><h1 class="fz-title">SYSTEM REBOOT: THE AWAKENING</h1>
+<p class="fz-meta">Date: 2026-01-19 | Category: Life</p>
+<hr class="fz-rule" style="margin:16px 0">
+<h2 class="fz-hex">0x01. SYSTEM HALT (2022)</h2>
+<p>Body copy runs in Courier New at 16px, 70ch wide.</p>
+<h2 class="fz-hex">0x02. MISSING ARCHITECT</h2></article>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;article&gt;&lt;h1 class="fz-title"&gt;SYSTEM REBOOT: THE AWAKENING&lt;/h1&gt;
+&lt;p class="fz-meta"&gt;Date: 2026-01-19 | Category: Life&lt;/p&gt;
+&lt;hr class="fz-rule" style="margin:16px 0"&gt;
+&lt;h2 class="fz-hex"&gt;0x01. SYSTEM HALT (2022)&lt;/h2&gt;
+&lt;p&gt;Body copy runs in Courier New at 16px, 70ch wide.&lt;/p&gt;
+&lt;h2 class="fz-hex"&gt;0x02. MISSING ARCHITECT&lt;/h2&gt;&lt;/article&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>A post&#39;s title, meta line and hex-numbered section heads.</p>
+<p><strong>Markup:</strong> <code>&#60;h1 class="fz-title"&#62;</code> (UPPERCASE), <code>&#60;p class="fz-meta"&#62;Date: YYYY-MM-DD | Category: X&#60;&#47;p&#62;</code>, <code>&#60;hr class="fz-rule"&#62;</code>, then each section <code>&#60;h2 class="fz-hex"&#62;0x01. TITLE&#60;&#47;h2&#62;</code>.</p>
+<p><strong>Consumer provides:</strong> title, ISO date, one category, section titles.</p>
+<ul>
+<li>Do number sections <code>0x01.</code>, <code>0x02.</code> … in order.</li>
+<li>Do end the post with an italic reflection line and a bold sign-off, then <code>&#60;hr&#62;</code>.</li>
+<li>Don&#39;t use more than two heading levels.</li>
+</ul>
+<h3 id="c-BootLog">BootLog</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<ul class="fz-boot">
+<li><span class="fz-boot-name">Starting alpine-workstation</span><span>[ <span class="s-ok">ok</span> ]</span></li>
+<li><span class="fz-boot-name">Starting cloud-lab (terraform)</span><span>[ <span class="s-run">building</span> ]</span></li>
+<li><span class="fz-boot-name">Starting aws-saa</span><span>[ <span class="s-run">queued</span> ]</span></li>
+<li class="is-fail"><span class="fz-boot-name">Starting kiss-linux-site</span><span>[ <span class="s-fail">archived</span> ]</span></li>
+</ul>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;ul class="fz-boot"&gt;
+&lt;li&gt;&lt;span class="fz-boot-name"&gt;Starting alpine-workstation&lt;/span&gt;&lt;span&gt;[ &lt;span class="s-ok"&gt;ok&lt;/span&gt; ]&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class="fz-boot-name"&gt;Starting cloud-lab (terraform)&lt;/span&gt;&lt;span&gt;[ &lt;span class="s-run"&gt;building&lt;/span&gt; ]&lt;/span&gt;&lt;/li&gt;
+&lt;li&gt;&lt;span class="fz-boot-name"&gt;Starting aws-saa&lt;/span&gt;&lt;span&gt;[ &lt;span class="s-run"&gt;queued&lt;/span&gt; ]&lt;/span&gt;&lt;/li&gt;
+&lt;li class="is-fail"&gt;&lt;span class="fz-boot-name"&gt;Starting kiss-linux-site&lt;/span&gt;&lt;span&gt;[ &lt;span class="s-fail"&gt;archived&lt;/span&gt; ]&lt;/span&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>A project or status list styled like OpenRC boot output: <code>* Starting name ........ [ ok ]</code>. Intentional addition — the live site has no status list; this replaces the "IN BUILD &#47; OPERATIONAL" cards from the preview.html draft with something native to Alpine.</p>
+<p><strong>Markup:</strong> <code>&#60;ul class="fz-boot"&#62;</code>, each <code>&#60;li&#62;</code> holding <code>&#60;span class="fz-boot-name"&#62;</code> and <code>[ &#60;span class="s-ok|s-run|s-fail"&#62;word&#60;&#47;span&#62; ]</code>. Add <code>is-fail</code> on the <code>li</code> for the <code>!!</code> marker.</p>
+<ul>
+<li>Do always write the status word; color (<code>ok</code>, <code>fg</code>, <code>faust-red</code>) only backs it up.</li>
+<li>Do keep words short: ok, building, queued, archived, failed.</li>
+<li>Don&#39;t use it for more than ~8 lines; link each name to its post.</li>
+</ul>
+<h3 id="c-CommandButton">CommandButton</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<div style="display:flex;gap:16px;flex-wrap:wrap"><a class="fz-cmd" href="#">./CONTACT <span>&rarr;</span></a><a class="fz-cmd is-hover" href="#">EXECUTE <span>&rarr;</span></a><a class="fz-cmd ghost" href="#">READ LOG <span>&#8599;</span></a></div>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;div style="display:flex;gap:16px;flex-wrap:wrap"&gt;&lt;a class="fz-cmd" href="#"&gt;./CONTACT &lt;span&gt;&amp;rarr;&lt;/span&gt;&lt;/a&gt;&lt;a class="fz-cmd is-hover" href="#"&gt;EXECUTE &lt;span&gt;&amp;rarr;&lt;/span&gt;&lt;/a&gt;&lt;a class="fz-cmd ghost" href="#"&gt;READ LOG &lt;span&gt;&amp;#8599;&lt;/span&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>A square, UPPERCASE call to action: <code>fg</code> fill with <code>void</code> text, inverts to <code>faust-red</code> on hover. <code>ghost</code> is the outlined secondary. Intentional addition: the live site has no buttons; this keeps the one good idea (the primary action) from the preview.html draft.</p>
+<p><strong>Markup:</strong> <code>&#60;a class="fz-cmd"&#62;LABEL &#60;span&#62;→&#60;&#47;span&#62;&#60;&#47;a&#62;</code> or a <code>&#60;button&#62;</code>; add <code>ghost</code> for secondary.</p>
+<ul>
+<li>Do write labels as commands or paths: <code>EXECUTE</code>, <code>.&#47;CONTACT</code>, <code>READ LOG ↗</code>.</li>
+<li>Do use at most one solid button per screen.</li>
+<li>Don&#39;t round it or add an icon set; the arrow glyph is enough.</li>
+</ul>
+<h3 id="c-Footer">Footer</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<footer class="fz-footer"><p><a href="#">FaustZero.One</a> | &copy; 2022 - 2026</p>
+<p>Content licensed under <a href="#">CC-BY-NC-SA 4.0</a><br>Site source licensed under <a href="#">AGPL-3.0</a></p>
+<p>Website Source Code: <a href="#">Codeberg</a> | <a href="#">GitHub (Mirror)</a></p>
+<p class="fz-seal">Focus | We're All Gonna Make It Brah! 🔱</p></footer>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;footer class="fz-footer"&gt;&lt;p&gt;&lt;a href="#"&gt;FaustZero.One&lt;/a&gt; | &amp;copy; 2022 - 2026&lt;/p&gt;
+&lt;p&gt;Content licensed under &lt;a href="#"&gt;CC-BY-NC-SA 4.0&lt;/a&gt;&lt;br&gt;Site source licensed under &lt;a href="#"&gt;AGPL-3.0&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Website Source Code: &lt;a href="#"&gt;Codeberg&lt;/a&gt; | &lt;a href="#"&gt;GitHub (Mirror)&lt;/a&gt;&lt;/p&gt;
+&lt;p class="fz-seal"&gt;Focus | We're All Gonna Make It Brah! 🔱&lt;/p&gt;&lt;/footer&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>The page footer: name and year range, both licenses, source links, and the seal.</p>
+<p><strong>Markup:</strong> <code>&#60;footer class="fz-footer"&#62;</code> pushed to the bottom (<code>margin-top:auto</code> in a flex-column body) after an <code>&#60;hr&#62;</code>; last line <code>&#60;p class="fz-seal"&#62;</code>.</p>
+<ul>
+<li>Do always state both licenses: content CC-BY-NC-SA 4.0, source AGPL-3.0.</li>
+<li>Do list Codeberg first (primary), GitHub as mirror.</li>
+<li>The 🔱 in the seal is the only emoji in the system.</li>
+</ul>
+<h3 id="c-SignatureFooter">SignatureFooter</h3>
+<div class="specimen">
+<div class="fz" style="padding:0 24px 16px;min-height:100%">
+<hr class="fz-rule" style="margin:0 0 16px">
+<footer class="sig">
+<p>All posts on this website are licensed with:<br>
+Attribution-NonCommercial-ShareAlike 4.0 International <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">(CC-BY-NC-SA-4.0)</a></p>
+<p>This website can be accessed with a browser that has JavaScript Disabled.<br>
+This website can be accessed with a browser that using LibreJS add-on.<br>
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.</p>
+<p>If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)</p>
+<p>To run this page offline, simply save the page as html | <kbd>CTRL + S</kbd> in most browser.<br>
+To run this whole website offline, simply clone the <a href="https://codeberg.org/faustzero1/pages">repo</a> on your local machine.</p>
+<div class="lockup"><img src="assets/marks/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:0 24px 16px;min-height:100%"&gt;
+&lt;hr class="fz-rule" style="margin:0 0 16px"&gt;
+&lt;footer class="sig"&gt;
+&lt;p&gt;All posts on this website are licensed with:&lt;br&gt;
+Attribution-NonCommercial-ShareAlike 4.0 International &lt;a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"&gt;(CC-BY-NC-SA-4.0)&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;This website can be accessed with a browser that has JavaScript Disabled.&lt;br&gt;
+This website can be accessed with a browser that using LibreJS add-on.&lt;br&gt;
+This website can be accessed via Tor Browser and still loads in a second, without any CDN / JavaScript Traps problem.&lt;/p&gt;
+&lt;p&gt;If you are using "SmartPhone" or any devices that has Vertical Screen, it just works. Flip it to horizontal for the tactical two-thumb view (make sure you enable Automatic horizontal screen on your phone settings)&lt;/p&gt;
+&lt;p&gt;To run this page offline, simply save the page as html | &lt;kbd&gt;CTRL + S&lt;/kbd&gt; in most browser.&lt;br&gt;
+To run this whole website offline, simply clone the &lt;a href="https://codeberg.org/faustzero1/pages"&gt;repo&lt;/a&gt; on your local machine.&lt;/p&gt;
+&lt;div class="lockup"&gt;&lt;img src="assets/marks/lockup-rocky.svg" alt="Mountain ridge with one red flank"&gt;&lt;p class="wm"&gt;FAUSTZERO.ONE&lt;/p&gt;&lt;p class="mt"&gt;Keep Moving Forward.&lt;/p&gt;&lt;/div&gt;
+&lt;/footer&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>The v2026.10 footer and the primary one: Fauzi&#39;s 2022 fz1.space manifesto, word for word in his voice, ending in the Lockup. It replaces Footer on the site; Footer stays for places that only need licenses and links.</p>
+<p><strong>Markup:</strong> <code>&#60;hr class="fz-rule"&#62;</code> then <code>&#60;footer class="sig"&#62;</code> with four <code>&#60;p&#62;</code> blocks (license, access, phone, offline, <code>CTRL + S</code> in <code>&#60;kbd&#62;</code>), then the Lockup. Inside a flex-column page so <code>margin-top:auto</code> pins it to the bottom.</p>
+<p><strong>Consumer provides:</strong> the manifesto text, kept true. Two 2022 lines were rewritten to stay true: Tor (the site loads fast over Tor Browser, not an onion service) and phones (the site is responsive; landscape is optional, for the tactical two-thumb feel).</p>
+<ul>
+<li>Do keep the text in Fauzi&#39;s own voice; fix facts, not style.</li>
+<li>Do make the whole homepage, footer included, fit one desktop screen (1366x768 and up) without scrolling. Scale the gaps with screen height (see the README&#39;s v2026.10 section) so tall screens breathe and short ones tighten; never cut text, and never leave the spare height as one empty band above the footer. Phones may scroll.</li>
+<li>Don&#39;t add a second footer, seal or link row under the Lockup.</li>
+</ul>
+<h3 id="c-TagBar">TagBar</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<div class="fz-bar"><span class="tag is-active"><b>1</b> dev</span><span class="tag">2 web</span><span class="tag">3 ops</span><span class="tag">4 chat</span><span class="tag">5 media</span><span class="spacer"></span><span class="stat">CPU 8%</span><span class="stat">RAM 3.2G</span><span class="stat">BAT 76%</span><span class="dot"></span><span class="stat" style="color:var(--fg)">16:45</span></div>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;div class="fz-bar"&gt;&lt;span class="tag is-active"&gt;&lt;b&gt;1&lt;/b&gt; dev&lt;/span&gt;&lt;span class="tag"&gt;2 web&lt;/span&gt;&lt;span class="tag"&gt;3 ops&lt;/span&gt;&lt;span class="tag"&gt;4 chat&lt;/span&gt;&lt;span class="tag"&gt;5 media&lt;/span&gt;&lt;span class="spacer"&gt;&lt;/span&gt;&lt;span class="stat"&gt;CPU 8%&lt;/span&gt;&lt;span class="stat"&gt;RAM 3.2G&lt;/span&gt;&lt;span class="stat"&gt;BAT 76%&lt;/span&gt;&lt;span class="dot"&gt;&lt;/span&gt;&lt;span class="stat" style="color:var(--fg)"&gt;16:45&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>The dwm bar from the rice: numbered tags left, readouts right. Use it as a top status strip on rich pages, wallpapers and screenshots.</p>
+<p><strong>Markup:</strong> <code>&#60;div class="fz-bar"&#62;</code> with <code>&#60;span class="tag"&#62;</code> items (one <code>is-active</code>, its number in <code>&#60;b&#62;</code>), a <code>&#60;span class="spacer"&#62;</code>, then <code>&#60;span class="stat"&#62;</code> readouts and an optional <code>&#60;span class="dot"&#62;</code> live indicator.</p>
+<ul>
+<li>Do keep tags lowercase single words: dev, web, ops, chat, media.</li>
+<li>Do show at most one active tag.</li>
+<li>Don&#39;t put links or icons in the bar.</li>
+</ul>
+<h3 id="c-Pane">Pane</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<div class="fz-pane is-active"><div class="fz-pane-title">monitor.py</div><div class="fz-pane-body"><span class="c"># Simple system monitor.</span>
+import os, time
+def get_stats():
+    cpu = os.getloadavg()[0]</div></div>
+<div class="fz-pane"><div class="fz-pane-title">~/dev</div><div class="fz-pane-body"><span class="p">hunter@x13:~/dev$</span> pytest -q
+....
+4 passed in 0.18s</div></div></div>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"&gt;
+&lt;div class="fz-pane is-active"&gt;&lt;div class="fz-pane-title"&gt;monitor.py&lt;/div&gt;&lt;div class="fz-pane-body"&gt;&lt;span class="c"&gt;# Simple system monitor.&lt;/span&gt;
+import os, time
+def get_stats():
+    cpu = os.getloadavg()[0]&lt;/div&gt;&lt;/div&gt;
+&lt;div class="fz-pane"&gt;&lt;div class="fz-pane-title"&gt;~/dev&lt;/div&gt;&lt;div class="fz-pane-body"&gt;&lt;span class="p"&gt;hunter@x13:~/dev$&lt;/span&gt; pytest -q
+....
+4 passed in 0.18s&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>A tiled window: square, 1px <code>dim</code> border; the focused pane gets a 2px <code>faust-red</code> border and a red title. For code, terminal output and side-by-side panels.</p>
+<p><strong>Markup:</strong> <code>&#60;div class="fz-pane [is-active]"&#62;</code> → <code>&#60;div class="fz-pane-title"&#62;</code> → <code>&#60;div class="fz-pane-body"&#62;</code> (pre-formatted). Inside the body, <code>.p</code> colors a prompt red, <code>.c</code> dims a comment.</p>
+<ul>
+<li>Do mark exactly one pane active per view.</li>
+<li>Do tile panes in a grid with a 12px gap, like dwm with gaps.</li>
+<li>Don&#39;t round corners, add shadows or fill panes with color.</li>
+</ul>
+<h3 id="c-ModeLine">ModeLine</h3>
+<div class="specimen">
+<div class="fz" style="padding:24px;min-height:100%">
+<div class="fz-mode"><span class="mode">NORMAL</span><span class="file">monitor.py</span><span class="spacer"></span><span>main</span><span>Ln 1, Col 1</span></div>
+</div>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz" style="padding:24px;min-height:100%"&gt;
+&lt;div class="fz-mode"&gt;&lt;span class="mode"&gt;NORMAL&lt;/span&gt;&lt;span class="file"&gt;monitor.py&lt;/span&gt;&lt;span class="spacer"&gt;&lt;/span&gt;&lt;span&gt;main&lt;/span&gt;&lt;span&gt;Ln 1, Col 1&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+</code></pre></details>
+<p>The vim status line: a mode badge, the file name, then right-aligned branch and position.</p>
+<p><strong>Markup:</strong> <code>&#60;div class="fz-mode"&#62;</code> → <code>&#60;span class="mode"&#62;NORMAL&#60;&#47;span&#62;</code> (add <code>insert</code> for INSERT: <code>fg</code> fill), <code>&#60;span class="file"&#62;</code>, <code>&#60;span class="spacer"&#62;</code>, then readouts.</p>
+<ul>
+<li>Do sit it flush under a Pane.</li>
+<li>Don&#39;t use it as a page footer.</li>
+</ul>
+<h3 id="c-Cover">Cover</h3>
+<div class="specimen">
+<div class="fz-cover">
+<!--
+blocks: faust-red 448x112 (14×space-1·16), fg 32x48, dim strip 480x16 under the ridges, all on the void ground; radius-none
+arrangement: top-band skeleton (name is 13 mono glyphs, too wide for the 440px zone): a strip of unequal bands, red slab left, horizon right
+pattern: literal motif row — mountain ridges as chevron polylines (3 strokes), from the rice lockup: an ash ridge, a faust-red flank, a void ridge cut out of the red slab
+scales: pitch 16px (space-2) grid for every vertex; stroke border-rail 2px; corners radius-none
+-->
+<svg width="960" height="112" viewBox="0 0 960 112" aria-hidden="true">
+  <rect class="b-red" x="0" y="0" width="448" height="112"/>
+  <rect class="b-fg" x="448" y="64" width="32" height="48"/>
+  <rect class="b-dim" x="480" y="96" width="480" height="16"/>
+  <polyline class="r-void" points="0,112 96,64 144,80 224,32 304,72 352,56 448,112"/>
+  <polyline class="r-ash" points="480,96 560,48 608,72 688,16 768,64 816,40 896,80 960,56"/>
+  <polyline class="r-red" points="688,16 720,40 752,32 816,96"/>
+</svg>
+<div class="txt"><div class="name">FaustZero.One</div><div class="tag">Black screen, white mono text, one red. Keep Moving Forward.</div></div>
+</div>
+<style>
+.fz-cover{position:relative;width:960px;height:288px;background:var(--void);overflow:hidden}
+.fz-cover svg{display:block}
+.fz-cover .b-red{fill:var(--faust-red)} .fz-cover .b-fg{fill:var(--fg)} .fz-cover .b-dim{fill:var(--dim)}
+.fz-cover polyline{fill:none;stroke-width:var(--border-rail);stroke-linejoin:miter}
+.fz-cover .r-void{stroke:var(--void)} .fz-cover .r-ash{stroke:var(--ash)} .fz-cover .r-red{stroke:var(--faust-red)}
+.fz-cover .txt{position:absolute;left:32px;bottom:32px;max-width:896px}
+.fz-cover .name{font:700 64px/0.95 var(--font-term);letter-spacing:-0.03em;color:var(--fg)}
+.fz-cover .tag{margin-top:12px;font:400 14px/1.4 var(--font-term);color:var(--ash)}
+</style>
+</div>
+<details><summary>[ markup ]</summary><pre><code>&lt;div class="fz-cover"&gt;
+&lt;!--
+blocks: faust-red 448x112 (14×space-1·16), fg 32x48, dim strip 480x16 under the ridges, all on the void ground; radius-none
+arrangement: top-band skeleton (name is 13 mono glyphs, too wide for the 440px zone): a strip of unequal bands, red slab left, horizon right
+pattern: literal motif row — mountain ridges as chevron polylines (3 strokes), from the rice lockup: an ash ridge, a faust-red flank, a void ridge cut out of the red slab
+scales: pitch 16px (space-2) grid for every vertex; stroke border-rail 2px; corners radius-none
+--&gt;
+&lt;svg width="960" height="112" viewBox="0 0 960 112" aria-hidden="true"&gt;
+  &lt;rect class="b-red" x="0" y="0" width="448" height="112"/&gt;
+  &lt;rect class="b-fg" x="448" y="64" width="32" height="48"/&gt;
+  &lt;rect class="b-dim" x="480" y="96" width="480" height="16"/&gt;
+  &lt;polyline class="r-void" points="0,112 96,64 144,80 224,32 304,72 352,56 448,112"/&gt;
+  &lt;polyline class="r-ash" points="480,96 560,48 608,72 688,16 768,64 816,40 896,80 960,56"/&gt;
+  &lt;polyline class="r-red" points="688,16 720,40 752,32 816,96"/&gt;
+&lt;/svg&gt;
+&lt;div class="txt"&gt;&lt;div class="name"&gt;FaustZero.One&lt;/div&gt;&lt;div class="tag"&gt;Black screen, white mono text, one red. Keep Moving Forward.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+.fz-cover{position:relative;width:960px;height:288px;background:var(--void);overflow:hidden}
+.fz-cover svg{display:block}
+.fz-cover .b-red{fill:var(--faust-red)} .fz-cover .b-fg{fill:var(--fg)} .fz-cover .b-dim{fill:var(--dim)}
+.fz-cover polyline{fill:none;stroke-width:var(--border-rail);stroke-linejoin:miter}
+.fz-cover .r-void{stroke:var(--void)} .fz-cover .r-ash{stroke:var(--ash)} .fz-cover .r-red{stroke:var(--faust-red)}
+.fz-cover .txt{position:absolute;left:32px;bottom:32px;max-width:896px}
+.fz-cover .name{font:700 64px/0.95 var(--font-term);letter-spacing:-0.03em;color:var(--fg)}
+.fz-cover .tag{margin-top:12px;font:400 14px/1.4 var(--font-term);color:var(--ash)}
+&lt;/style&gt;
+</code></pre></details>
+<p>The system&#39;s cover card: a 960x288 banner for the repo social preview, OG image or a slide title. A red slab with a void ridge cut out of it, a fg block, an ash ridge with a red flank over a dim horizon, then the name in <code>term</code> and the tagline.</p>
+<p><strong>Markup:</strong> <code>&#60;div class="fz-cover"&#62;</code> holding the inline SVG and <code>&#60;div class="txt"&#62;</code> with <code>.name</code> and <code>.tag</code>. Its styles ship inside the snippet, scoped to <code>.fz-cover</code>.</p>
+<ul>
+<li>Do keep every vertex on the 16px (<code>space-2</code>) grid and strokes at <code>border-rail</code>.</li>
+<li>Do export it as PNG for places that need a raster (GitHub social preview, OG).</li>
+<li>Don&#39;t put it at the top of a page as a hero; the site has none.</li>
+</ul>
+</section>
+<section id="marks">
+<h2 class="fz-hex"><span class="n">0x09.</span> MARKS</h2>
+<p>The mountain is the only picture in the system. Always on <code>void</code>. Never recolor the red, never add a second color, never put it on a light ground.</p>
+<div class="specimen marks">
+<figure><img src="assets/marks/lockup-rocky.svg" alt="Mountain ridge with one red flank" width="560"><figcaption>lockup-rocky.svg · 1.4 KB · the closing signature of every page</figcaption></figure>
+<figure><img src="assets/marks/mark-rocky.svg" alt="Two-peak mountain mark, one red flank" width="160"><figcaption>mark-rocky.svg · 0.7 KB · small marks, rice fetch panel</figcaption></figure>
+</div>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="assets/marks/lockup-rocky.svg"><code>lockup-rocky.svg</code></a></td>
+<td>The ridge as vector, broken rocky line. Strokes #9a9a9a and <code>faust-red</code>, transparent ground.</td>
+<td>Lockup at the end of every page.</td>
+</tr>
+<tr>
+<td><a href="assets/marks/mark-rocky.svg"><code>mark-rocky.svg</code></a></td>
+<td>The two-peak mark, same rocky line.</td>
+<td>Favicons-to-be, fetch panel, small marks.</td>
+</tr>
+<tr>
+<td><a href="assets/marks/mountain-lockup.png"><code>mountain-lockup.png</code></a></td>
+<td>Raster source: ridge, <code>FAUSTZERO.ONE</code>, motto.</td>
+<td>Reference. Redraw as vector before print.</td>
+</tr>
+<tr>
+<td><a href="assets/marks/mountain-mark.png"><code>mountain-mark.png</code></a></td>
+<td>Raster source of the two-peak mark.</td>
+<td>Reference.</td>
+</tr>
+</tbody>
+</table>
+<p>Prefer the SVGs anywhere they can be used. The PNGs stay as source references.</p>
+<p><strong>Reference screens</strong> (what the system was built from, not for layouts): <a href="assets/reference/site-v2026-01.png">site v2026.01</a> · <a href="assets/reference/dwm-rice-reference.png">Alpine + dwm + st rice</a>.</p>
+</section>
+<section id="use">
+<h2 class="fz-hex"><span class="n">0x0A.</span> USE</h2>
+<p><strong>On a page.</strong> Copy <code>css&#47;</code> and <code>fonts&#47;</code> next to your HTML, link both sheets, put <code>class="fz"</code> on <code>&#60;body&#62;</code> and copy markup from the components above.</p>
+<pre><code class="language-html">&#60;link rel="stylesheet" href="css&#47;tokens.css"&#62;
+&#60;link rel="stylesheet" href="css&#47;fz.css"&#62;
+&#60;body class="fz"&#62;&#60;div class="fz-page"&#62; ... &#60;&#47;div&#62;&#60;&#47;body&#62;
+</code></pre>
+<p><strong>In the rice.</strong> <code>ports&#47;</code> holds the same palette for X: <code>Xresources</code> (st and anything that reads xrdb) and <code>dwm-colors.h</code> (paste into <code>config.h</code>).</p>
+<p><strong>Changing a token.</strong> Edit <code>tokens&#47;tokens.json</code> only, then run <code>.&#47;build.sh</code>. It writes <code>css&#47;tokens.css</code> and this page. Needs <code>jq</code> and <code>lowdown</code> (<code>doas apk add jq lowdown</code>).</p>
+<p><strong>License.</strong> Code, docs and marks: AGPL-3.0-or-later. Fonts: JetBrains Mono, SIL OFL 1.1 (<code>fonts&#47;OFL.txt</code>). The license covers copyright, not identity: the FaustZero.One name and mountain mark stand for Fauzi Ramadaniza, so fork the system, but don&#39;t present your fork as him.</p>
+</section>
+</main>
+<hr class="fz-rule">
+<footer class="fz-footer"><p><a href="https://faustzero.one/">FaustZero.One</a> | &copy; 2022 - 2026 Fauzi Ramadaniza</p>
+<p>Code, docs and marks licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0-or-later</a><br>Fonts: JetBrains Mono under <a href="fonts/OFL.txt">SIL OFL 1.1</a></p>
+<p>Source Code: <a href="https://github.com/faustzero1/fz-design">GitHub</a></p>
+<p class="fz-seal">Focus | We're All Gonna Make It Brah! &#128305;</p>
+<div class="lockup"><img src="assets/marks/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+</footer>
+</div>
+</body>
+</html>

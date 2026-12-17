@@ -1,0 +1,27 @@
+<div class="fz-cover">
+<!--
+blocks: faust-red 448x112 (14×space-1·16), fg 32x48, dim strip 480x16 under the ridges, all on the void ground; radius-none
+arrangement: top-band skeleton (name is 13 mono glyphs, too wide for the 440px zone): a strip of unequal bands, red slab left, horizon right
+pattern: literal motif row — mountain ridges as chevron polylines (3 strokes), from the rice lockup: an ash ridge, a faust-red flank, a void ridge cut out of the red slab
+scales: pitch 16px (space-2) grid for every vertex; stroke border-rail 2px; corners radius-none
+-->
+<svg width="960" height="112" viewBox="0 0 960 112" aria-hidden="true">
+  <rect class="b-red" x="0" y="0" width="448" height="112"/>
+  <rect class="b-fg" x="448" y="64" width="32" height="48"/>
+  <rect class="b-dim" x="480" y="96" width="480" height="16"/>
+  <polyline class="r-void" points="0,112 96,64 144,80 224,32 304,72 352,56 448,112"/>
+  <polyline class="r-ash" points="480,96 560,48 608,72 688,16 768,64 816,40 896,80 960,56"/>
+  <polyline class="r-red" points="688,16 720,40 752,32 816,96"/>
+</svg>
+<div class="txt"><div class="name">FaustZero.One</div><div class="tag">Black screen, white mono text, one red. Keep Moving Forward.</div></div>
+</div>
+<style>
+.fz-cover{position:relative;width:960px;height:288px;background:var(--void);overflow:hidden}
+.fz-cover svg{display:block}
+.fz-cover .b-red{fill:var(--faust-red)} .fz-cover .b-fg{fill:var(--fg)} .fz-cover .b-dim{fill:var(--dim)}
+.fz-cover polyline{fill:none;stroke-width:var(--border-rail);stroke-linejoin:miter}
+.fz-cover .r-void{stroke:var(--void)} .fz-cover .r-ash{stroke:var(--ash)} .fz-cover .r-red{stroke:var(--faust-red)}
+.fz-cover .txt{position:absolute;left:32px;bottom:32px;max-width:896px}
+.fz-cover .name{font:700 64px/0.95 var(--font-term);letter-spacing:-0.03em;color:var(--fg)}
+.fz-cover .tag{margin-top:12px;font:400 14px/1.4 var(--font-term);color:var(--ash)}
+</style>

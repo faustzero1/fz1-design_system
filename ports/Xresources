@@ -1,0 +1,28 @@
+! FaustZero.One palette for xrdb (st, dmenu patches, anything that reads X resources)
+! SPDX-License-Identifier: AGPL-3.0-or-later
+! Source of truth: tokens/tokens.json. One accent: faust-red.
+
+*.background:  #000000
+*.foreground:  #eeeeee
+*.cursorColor: #ff0011
+
+! black / red / green / yellow / blue / magenta / cyan / white
+! Only red carries hue. Everything else is void, greys and fg.
+*.color0:  #000000
+*.color1:  #ff0011
+*.color2:  #8ca47e
+*.color3:  #eeeeee
+*.color4:  #8a8a8a
+*.color5:  #ff0011
+*.color6:  #8a8a8a
+*.color7:  #eeeeee
+*.color8:  #666666
+*.color9:  #ff0011
+*.color10: #8ca47e
+*.color11: #eeeeee
+*.color12: #8a8a8a
+*.color13: #ff0011
+*.color14: #8a8a8a
+*.color15: #ffffff
+
+*.font: JetBrains Mono:size=10:antialias=true

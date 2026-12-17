@@ -1,0 +1,28 @@
+/* FaustZero.One design guide: layout for this page only. Needs tokens.css + fz.css.
+ * SPDX-License-Identifier: AGPL-3.0-or-later */
+html { background: var(--void); }
+body { margin: 0; }
+.fz-page { min-height: 100vh; display: flex; flex-direction: column; }
+.fz h3 { font: 700 11px/1.2 var(--font-term); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faust-red); margin: var(--space-4) 0 var(--space-2); }
+.fz code { font: 14px/1.5 var(--font-term); }
+.fz pre { font: 13px/1.5 var(--font-term); background: var(--raised); border: var(--border-hair) solid var(--rule); padding: 12px; overflow: auto; margin: 0 0 var(--space-2); }
+.fz pre code { font: inherit; }
+.fz ul { padding-left: var(--space-3); margin: 0 0 var(--space-2); }
+.fz li { margin-bottom: 0.25rem; }
+.fz table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 0 0 var(--space-3); display: block; overflow-x: auto; }
+.fz th, .fz td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: var(--border-hair) solid var(--rule); }
+.fz th { color: var(--ash); font-weight: 700; text-transform: uppercase; }
+.fz td:first-child { white-space: nowrap; }
+.sw { display: inline-block; width: 1em; height: 1em; vertical-align: -0.15em; margin-right: 0.4em; border: var(--border-hair) solid var(--dim); }
+.specimen { border: var(--border-hair) solid var(--rule); margin: 0 0 var(--space-2); overflow-x: auto; }
+.specimen > .fz { min-height: 0 !important; }
+.marks { padding: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; justify-content: center; }
+.marks figure { margin: 0; text-align: center; max-width: 100%; }
+.marks img { display: block; max-width: 100%; height: auto; margin: 0 auto var(--space-1); }
+.marks figcaption { font: 12px/1.4 var(--font-term); color: var(--ash); }
+.fz details { margin: 0 0 var(--space-2); }
+.fz summary { cursor: pointer; color: var(--ash); font: 700 12px/1 var(--font-term); letter-spacing: 0.04em; padding: 6px 0; }
+.fz summary:hover { color: var(--faust-red); }
+.toc { columns: 2; column-gap: var(--space-3); font-size: 0.85rem; padding-left: 0; list-style: none; }
+.fz-footer { margin-top: auto; }
+.fz-hex .n { text-transform: none; }

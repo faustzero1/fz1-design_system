@@ -1,0 +1,89 @@
+/* FaustZero.One — component classes. Plain CSS, no JS. Needs tokens.css.
+ * SPDX-License-Identifier: AGPL-3.0-or-later */
+.fz { background: var(--void); color: var(--fg); font: 16px/1.4 var(--font-mono); -webkit-font-smoothing: none; }
+.fz *, .fz *::before, .fz *::after { box-sizing: border-box; }
+.fz ::selection { background: var(--faust-red); color: var(--on-red); }
+.fz p { margin: 0 0 var(--space-2); }
+.fz-page { max-width: var(--measure-body); margin: 0 auto; padding: var(--space-3); }
+.fz-rule { border: 0; border-bottom: var(--border-hair) solid var(--dim); opacity: var(--opacity-rule); margin: var(--space-4) 0; }
+
+/* Link: underline in dim, hover inverts to red */
+.fz-link, .fz a:not(.fz-cmd) { color: var(--fg); text-decoration: none; border-bottom: var(--border-hair) solid var(--dim); transition: 0.1s; }
+.fz-link:hover, .fz a:not(.fz-cmd):hover, .fz-link.is-hover { background: var(--faust-red); color: var(--on-red); border-color: var(--faust-red); }
+.fz a:focus-visible, .fz-link:focus-visible { outline: var(--border-rail) solid var(--fg); outline-offset: 2px; }
+
+/* SysHeader */
+.fz-sys { border-left: var(--border-rail) solid var(--faust-red); padding-left: var(--space-2); white-space: pre-wrap; }
+.fz-sys h1, .fz-title { font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; font-size: 1.2rem; line-height: 1.2; margin: 0 0 var(--space-1); }
+.fz-st { color: var(--faust-red); font-weight: 700; }
+.fz-cm { color: var(--dim); }
+
+/* NavPath */
+.fz-nav { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.fz-nav a[aria-current="page"] { border-bottom: var(--border-rail) solid var(--faust-red); }
+@media (max-width: 600px) { .fz-nav { flex-direction: column; gap: var(--space-1); } .fz-page { padding: var(--space-2); } }
+
+/* PostHeader */
+.fz-meta { color: var(--ash); font-size: 0.85rem; }
+.fz-hex { font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; font-size: 1.2rem; line-height: 1.2; margin: var(--space-4) 0 var(--space-1); }
+.fz-hex b { color: var(--faust-red); }
+
+/* BootLog — OpenRC-style status list */
+.fz-boot { font: 14px/1.5 var(--font-term); margin: 0; padding: 0; list-style: none; }
+.fz-boot li { display: flex; gap: var(--space-1); }
+.fz-boot li::before { content: " *"; color: var(--ok); font-weight: 700; white-space: pre; }
+.fz-boot .fz-boot-name { flex: 1; overflow: hidden; white-space: nowrap; }
+.fz-boot .fz-boot-name::after { content: " ........................................................................"; color: var(--rule); }
+.fz-boot .s-ok { color: var(--ok); font-weight: 700; }
+.fz-boot .s-run { color: var(--fg); font-weight: 700; }
+.fz-boot .s-fail { color: var(--faust-red); font-weight: 700; }
+.fz-boot li.is-fail::before { content: " !!"; color: var(--faust-red); }
+
+/* Footer */
+.fz-footer { font-size: 0.85rem; color: var(--ash); padding-top: var(--space-4); }
+.fz-footer p { margin: 0 0 var(--space-2); }
+.fz-seal { margin-top: var(--space-2); opacity: var(--opacity-seal); font-size: 0.8rem; }
+
+/* TagBar — dwm bar */
+.fz-bar { display: flex; align-items: center; gap: 0; font: 700 12px/1 var(--font-term); letter-spacing: 0.04em; color: var(--ash); background: var(--void); border-bottom: var(--border-hair) solid var(--rule); min-height: 28px; }
+.fz-bar .tag { padding: 8px 12px 6px; color: var(--ash); border-bottom: var(--border-rail) solid transparent; }
+.fz-bar .tag.is-active { color: var(--fg); background: var(--raised); border-bottom-color: var(--faust-red); }
+.fz-bar .tag.is-active b { color: var(--faust-red); }
+.fz-bar .spacer { flex: 1; }
+.fz-bar .stat { padding: 8px 12px 6px; }
+.fz-bar .dot { width: 7px; height: 7px; border-radius: var(--radius-dot); background: var(--faust-red); align-self: center; margin-right: 6px; }
+
+/* Pane — a tiled window */
+.fz-pane { border: var(--border-hair) solid var(--dim); background: var(--void); font: 14px/1.5 var(--font-term); }
+.fz-pane.is-active { border: var(--border-rail) solid var(--faust-red); }
+.fz-pane-title { font: 700 11px/1.2 var(--font-term); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ash); padding: 8px 12px; border-bottom: var(--border-hair) solid var(--rule); }
+.fz-pane.is-active .fz-pane-title { color: var(--faust-red); }
+.fz-pane-body { padding: 12px; white-space: pre; overflow: auto; }
+.fz-pane-body .p { color: var(--faust-red); }
+.fz-pane-body .c { color: var(--ash); }
+
+/* ModeLine — vim status line */
+.fz-mode { display: flex; font: 700 12px/1 var(--font-term); letter-spacing: 0.04em; color: var(--ash); background: var(--raised); border-top: var(--border-hair) solid var(--rule); }
+.fz-mode > span { padding: 6px 12px; }
+.fz-mode .mode { background: var(--faust-red); color: var(--on-red); }
+.fz-mode .mode.insert { background: var(--fg); color: var(--void); }
+.fz-mode .file { color: var(--fg); }
+.fz-mode .spacer { flex: 1; padding: 0; }
+
+/* CommandButton */
+.fz-cmd { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-width: 210px; padding: 14px 16px; background: var(--fg); color: var(--void); font: 700 12px/1 var(--font-term); letter-spacing: 0.06em; text-transform: uppercase; border: 0; border-radius: var(--radius-none); cursor: pointer; text-decoration: none; transition: 0.1s; }
+.fz-cmd:hover, .fz-cmd.is-hover { background: var(--faust-red); color: var(--on-red); }
+.fz-cmd:focus-visible { outline: var(--border-rail) solid var(--fg); outline-offset: 3px; }
+.fz-cmd.ghost { background: transparent; color: var(--fg); border: var(--border-hair) solid var(--dim); }
+.fz-cmd.ghost:hover, .fz-cmd.ghost.is-hover { border-color: var(--faust-red); color: var(--faust-red); background: transparent; }
+
+/* ── v2026.10 additions (primary site look). Appended; nothing above changed. ── */
+/* SignatureFooter: the fz1.space manifesto, ending in the Lockup */
+.sig { margin-top: auto; padding-top: var(--space-2); color: var(--ash); font-size: 13px; line-height: 1.5; }
+.sig p { margin: 0 0 0.7rem; }
+.sig kbd { font: 700 12px var(--font-term); color: var(--fg); border: var(--border-hair) solid var(--fg); padding: 0 0.3rem; }
+/* Lockup: rocky ridge, red wordmark, motto, centered */
+.lockup { text-align: center; padding: var(--space-3) 0 var(--space-1); }
+.lockup img { display: block; width: min(100%, 560px); margin: 0 auto; }
+.lockup .wm { margin: 0.9rem 0 0.35rem; font: 700 18px/1 var(--font-term); letter-spacing: 0.35em; color: var(--faust-red); padding-left: 0.35em; }
+.lockup .mt { margin: 0; font: 400 13px/1.4 var(--font-term); color: var(--ash); }
