@@ -1,4 +1,4 @@
-/* FaustZero.One — component classes. Plain CSS, no JS. Needs tokens.css.
+/* FaustZero.One: component classes. Plain CSS, no JS. Needs tokens.css.
  * SPDX-License-Identifier: AGPL-3.0-or-later */
 .fz { background: var(--void); color: var(--fg); font: 16px/1.4 var(--font-mono); -webkit-font-smoothing: none; }
 .fz *, .fz *::before, .fz *::after { box-sizing: border-box; }
@@ -28,7 +28,7 @@
 .fz-hex { font-weight: 700; text-transform: uppercase; letter-spacing: -0.05em; font-size: 1.2rem; line-height: 1.2; margin: var(--space-4) 0 var(--space-1); }
 .fz-hex b { color: var(--faust-red); }
 
-/* BootLog — OpenRC-style status list */
+/* BootLog: OpenRC-style status list */
 .fz-boot { font: 14px/1.5 var(--font-term); margin: 0; padding: 0; list-style: none; }
 .fz-boot li { display: flex; gap: var(--space-1); }
 .fz-boot li::before { content: " *"; color: var(--ok); font-weight: 700; white-space: pre; }
@@ -44,7 +44,7 @@
 .fz-footer p { margin: 0 0 var(--space-2); }
 .fz-seal { margin-top: var(--space-2); opacity: var(--opacity-seal); font-size: 0.8rem; }
 
-/* TagBar — dwm bar */
+/* TagBar: dwm bar */
 .fz-bar { display: flex; align-items: center; gap: 0; font: 700 12px/1 var(--font-term); letter-spacing: 0.04em; color: var(--ash); background: var(--void); border-bottom: var(--border-hair) solid var(--rule); min-height: 28px; }
 .fz-bar .tag { padding: 8px 12px 6px; color: var(--ash); border-bottom: var(--border-rail) solid transparent; }
 .fz-bar .tag.is-active { color: var(--fg); background: var(--raised); border-bottom-color: var(--faust-red); }
@@ -53,7 +53,7 @@
 .fz-bar .stat { padding: 8px 12px 6px; }
 .fz-bar .dot { width: 7px; height: 7px; border-radius: var(--radius-dot); background: var(--faust-red); align-self: center; margin-right: 6px; }
 
-/* Pane — a tiled window */
+/* Pane: a tiled window */
 .fz-pane { border: var(--border-hair) solid var(--dim); background: var(--void); font: 14px/1.5 var(--font-term); }
 .fz-pane.is-active { border: var(--border-rail) solid var(--faust-red); }
 .fz-pane-title { font: 700 11px/1.2 var(--font-term); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ash); padding: 8px 12px; border-bottom: var(--border-hair) solid var(--rule); }
@@ -62,7 +62,7 @@
 .fz-pane-body .p { color: var(--faust-red); }
 .fz-pane-body .c { color: var(--ash); }
 
-/* ModeLine — vim status line */
+/* ModeLine: vim status line */
 .fz-mode { display: flex; font: 700 12px/1 var(--font-term); letter-spacing: 0.04em; color: var(--ash); background: var(--raised); border-top: var(--border-hair) solid var(--rule); }
 .fz-mode > span { padding: 6px 12px; }
 .fz-mode .mode { background: var(--faust-red); color: var(--on-red); }

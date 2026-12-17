@@ -1,23 +1,32 @@
 #!/bin/sh
-# FaustZero.One design guide builder.
-# tokens/tokens.json -> css/tokens.css ; docs/ + components/ -> index.html
+# FaustZero.One design system gallery builder.
+# tokens/tokens.json -> css/tokens.css ; tokens + docs/ + components/ + marks -> index.html
 # Needs: jq, lowdown   (Alpine: doas apk add jq lowdown)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 set -eu
 cd "$(dirname "$0")"
 
 VERSION="v2026.10"
-REPO="https://github.com/faustzero1/fz-design"
+REPO="https://github.com/faustzero1/fz1-design_system"
+SITE="https://faustzero.one/"
 TOKENS="tokens/tokens.json"
-COMPONENTS="SysHeader Lockup NavPath Link PostHeader BootLog CommandButton Footer SignatureFooter TagBar Pane ModeLine Cover"
+RIDGE="ports/fastfetch/ridge.txt"
+# gallery order; WIDE ones span the whole wall
+COMPONENTS="SysHeader NavPath Link PostHeader CommandButton BootLog TagBar Pane ModeLine Footer Lockup SignatureFooter Cover"
+WIDE=" SysHeader BootLog TagBar Pane ModeLine SignatureFooter Cover "
 
 for bin in jq lowdown; do
 	command -v "$bin" >/dev/null || { echo "build.sh: missing $bin" >&2; exit 1; }
 done
 
-md() { lowdown -Thtml --html-no-skiphtml --html-no-escapehtml --out-no-smarty | sed 's#\\|#|#g'; } # GFM \| in table code spans
+# lowdown keeps raw HTML and plain quotes; GFM "\|" inside table code spans becomes "|"
+md() { lowdown -Thtml --html-no-skiphtml --html-no-escapehtml --out-no-smarty | sed -e 's#\\|#|#g' -e 's#<table>#<div class="tw"><table>#' -e 's#</table>#</table></div>#'; }
 esc() { sed -e 's/&/\&amp;/g' -e 's/</\&lt;/g' -e 's/>/\&gt;/g'; }
-hex() { printf '0x%02X' "$1"; }
+n=0
+exhibit() { # id title intro
+	n=$((n + 1))
+	printf '<section class="ex g" id="%s">\n<h2><span class="n">0x%02X.</span> %s</h2>\n<p class="intro">%s</p>\n' "$1" "$n" "$2" "$3"
+}
 
 # ── 1. css/tokens.css ─────────────────────────────────────────
 jq -r '
@@ -32,42 +41,78 @@ def ref: if type == "string" and startswith("{") then "var(--" + .[1:-1] + ")" e
 "}"
 ' "$TOKENS" > css/tokens.css
 
-# ── 2. tokens section (markdown) ──────────────────────────────
-tokens_md() {
-	jq -r '
-	def cell: gsub("\n+"; " ") | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")
-		| gsub("`(?<x>[^`]*)`"; "<code>\(.x)</code>") | gsub("\\|"; "&#124;");
-	(.color.tokens | map({key: .name, value: .value.dark}) | from_entries) as $c |
-	def hexof: if startswith("{") then $c[.[1:-1]] else . end;
-	"### Color · theme void",
-	"",
-	"| token | value | usage |", "| --- | --- | --- |",
-	(.color.tokens[] | (.value.dark | hexof) as $v |
-		"| <span class=\"sw\" style=\"background:\($v)\"></span>`\(.name)` | \(if (.value.dark | startswith("{")) then "\(.value.dark) \($v)" else $v end) | \(.usage | cell) |"),
-	"",
-	"### Type",
-	"",
-	"| family | stack |", "| --- | --- |",
-	(.type.families | to_entries[] | "| `\(.key)` | \(.value | cell) |"),
-	"",
-	"| style | family | size / line | weight | tracking | usage |", "| --- | --- | --- | --- | --- | --- |",
-	(.type.groups[] as $g | $g.styles[] |
-		"| `\(.name)` | `\($g.family)` | \(.fontSize) / \(.lineHeight) | \(.fontWeight) | \(.letterSpacing // "0") | \(.usage | cell) |"),
-	"",
-	"### Space, radius, border, layout, opacity",
-	"",
-	"| token | value | usage |", "| --- | --- | --- |",
-	((.spacing, .radius, .border, .layout, .opacity).tokens[] | "| `\(.name)` | \(.value) | \(.usage | cell) |")
-	' "$TOKENS"
+# ── 2. generated fragments ────────────────────────────────────
+JQ_LIB='
+def h: gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;") | gsub("\""; "&quot;");
+def cell: gsub("\n+"; " ") | h | gsub("`(?<x>[^`]*)`"; "<code>\(.x)</code>") | gsub("\\|"; "&#124;");
+(.color.tokens | map({key: .name, value: .value.dark}) | from_entries) as $c |
+def hexof: if startswith("{") then $c[.[1:-1]] else . end;
+'
+
+plates() { # one flat plate per color; red gets three times the room
+	jq -r "$JQ_LIB"'
+	"<div class=\"plates\">",
+	(.color.tokens[] | select(.value.dark | startswith("{") | not) |
+		.name as $n | .value.dark as $v |
+		(if $n == "faust-red" then "3" elif $n == "void" then "2" else "1" end) as $f |
+		(if ($n | IN("fg", "ash", "faust-red", "ok")) then "#000000" else "#eeeeee" end) as $t |
+		"<div class=\"plate\(if $n == "faust-red" then " x" else "" end)\" style=\"--c:\($v);--t:\($t);--f:\($f)\"><b>\($n)</b><span>\($v)</span></div>"),
+	"</div>"' "$TOKENS"
 }
+
+color_table() {
+	jq -r "$JQ_LIB"'
+	"<div class=\"tw\"><table><thead><tr><th>token</th><th>value</th><th>usage</th></tr></thead><tbody>",
+	(.color.tokens[] | (.value.dark | hexof) as $v |
+		"<tr><td><span class=\"sw\" style=\"background:\($v)\"></span><code>\(.name)</code></td><td><code>\(if (.value.dark | startswith("{")) then "\(.value.dark) \($v)" else $v end)</code></td><td>\(.usage | cell)</td></tr>"),
+	"</tbody></table></div>"' "$TOKENS"
+}
+
+families() {
+	jq -r "$JQ_LIB"'
+	"<div class=\"families\">",
+	(.type.families | to_entries[] |
+		"<div class=\"fam f-\(.key)\"><h3>\(.key)</h3><p class=\"aa\">Aa 0x</p><p class=\"set\">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 ./[]&lt;&gt;|$~</p><p class=\"set\">\(.value | h)</p></div>"),
+	"</div>"' "$TOKENS"
+}
+
+type_rows() { # every style rendered at its real size
+	jq -r "$JQ_LIB"'
+	"<div class=\"styles\">",
+	(.type.groups[] as $g | $g.styles[] |
+		(if (.name | IN("title", "label")) then "text-transform:uppercase;" else "" end) as $tt |
+		(if .name == "wordmark" then "color:var(--faust-red);" elif .name == "seal" then "opacity:var(--opacity-seal);" else "" end) as $col |
+		"<div class=\"srow\"><div class=\"meta\"><b>\(.name)</b><br>\($g.family) · \(.fontSize) / \(.lineHeight) · \(.fontWeight)\(if .letterSpacing then " · \(.letterSpacing)" else "" end)</div>",
+		"<div class=\"live\" style=\"font-family:var(--font-\($g.family));font-size:\(.fontSize);line-height:\(.lineHeight);font-weight:\(.fontWeight);letter-spacing:\(.letterSpacing // "0");\($tt)\($col)\">\(.sample | h)</div>",
+		"<p class=\"use\">\(.usage | cell)</p></div>"),
+	"</div>"' "$TOKENS"
+}
+
+scale() { # space drawn at its width, the rest as ticks
+	jq -r "$JQ_LIB"'
+	"<div class=\"scale\"><div><h3>space</h3>",
+	(.spacing.tokens[] | "<div class=\"tick\"><b>\(.name)</b><span class=\"bar\" style=\"width:\(.value);margin:0\"></span>\(.value)</div>"),
+	"</div><div><h3>border · radius</h3>",
+	((.border, .radius).tokens[] | "<div class=\"tick\"><b>\(.name)</b>\(.value)</div>"),
+	"</div><div><h3>layout · opacity</h3>",
+	((.layout, .opacity).tokens[] | "<div class=\"tick\"><b>\(.name)</b>\(.value)</div>"),
+	"</div></div>",
+	"<div class=\"tw\"><table><thead><tr><th>token</th><th>value</th><th>usage</th></tr></thead><tbody>",
+	((.spacing, .radius, .border, .layout, .opacity).tokens[] | "<tr><td><code>\(.name)</code></td><td><code>\(.value)</code></td><td>\(.usage | cell)</td></tr>"),
+	"</tbody></table></div>"' "$TOKENS"
+}
+
+ascii_ridge() { # fastfetch $1/$2 colour markers -> spans
+	printf '<pre class="ascii" aria-label="ASCII mountain mark, red left flank">'
+	esc < "$RIDGE" | sed -e 's#\$1#</span><span class="a1">#g' -e 's#\$2#</span><span class="a2">#g' -e 's#^#<span>#' -e 's#$#</span>#'
+	echo '</pre>'
+}
+
+# shellcheck disable=SC2086
+set -- $COMPONENTS
+NCOMP=$#
 
 # ── 3. index.html ─────────────────────────────────────────────
-n=0
-section() { # id title
-	n=$((n + 1))
-	printf '<section id="%s">\n<h2 class="fz-hex"><span class="n">%s.</span> %s</h2>\n' "$1" "$(hex "$n")" "$2"
-}
-
 {
 cat <<EOF
 <!DOCTYPE html>
@@ -76,70 +121,102 @@ cat <<EOF
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FaustZero.One Design System | Fauzi Ramadaniza</title>
-<meta name="description" content="FaustZero.One design system by Fauzi Ramadaniza (faustzero1): black screen, white mono text, one red. Tokens, components and marks for a zero-JS site and an Alpine Linux dwm rice.">
+<meta name="description" content="FaustZero.One design system by Fauzi Ramadaniza (faustzero1): black screen, white mono text, one red. Tokens, $NCOMP components and the mountain marks behind faustzero.one and an Alpine Linux dwm rice.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%B1%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/fz.css">
 <link rel="stylesheet" href="css/guide.css">
 </head>
 <body class="fz">
-<div class="fz-page">
-<header class="fz-sys"><h1>FAUSTZERO.ONE // DESIGN SYSTEM</h1>[ <span class="fz-st">$VERSION</span> ]
-&gt; Black screen, white mono text, one red.
-&gt; Tokens, components and marks for the site and the rice.
-<span class="fz-cm">// Keep Moving Forward.</span></header>
-<hr class="fz-rule">
-<nav class="fz-nav"><a href="https://faustzero.one/">./index</a> <a href="#doctrine">./DOCTRINE</a> <a href="#tokens">./TOKENS</a> <a href="#components">./COMPONENTS</a> <a href="#marks">./MARKS</a> <a href="#use">./USE</a> <a href="$REPO">./SOURCE</a></nav>
-<hr class="fz-rule">
+<a class="skip" href="#palette">Skip to the palette</a>
+<header class="top g">
+<a class="home" href="$SITE">FAUSTZERO.ONE // DESIGN SYSTEM</a>
+<nav class="fz-nav" aria-label="Sections"><a href="#palette">./PALETTE</a> <a href="#type">./TYPE</a> <a href="#scale">./SCALE</a> <a href="#marks">./MARKS</a> <a href="#components">./COMPONENTS</a> <a href="#rules">./RULES</a> <a href="#use">./USE</a> <a href="$REPO">./SOURCE</a></nav>
+</header>
 <main>
+<section class="cover g" id="top">
+<picture class="ridge"><source media="(max-width: 600px)" srcset="assets/marks/mark-rocky.svg" width="340" height="212"><img src="assets/marks/lockup-rocky.svg" alt="The FaustZero.One ridge: grey rocky peaks with one red flank" width="1160" height="190"></picture>
+<h1>FAUSTZERO.ONE</h1>
+<p class="motto">Keep Moving Forward.</p>
+<div class="deck">
+<div><p class="state">Black screen, white mono text, one red.</p>
+<p class="lede">The design system behind <a href="$SITE">faustzero.one</a> and an Alpine Linux + dwm rice. Plain CSS, no JavaScript, one accent. Everything below is the real markup and the real tokens.</p></div>
+<dl class="spec"><dt>version</dt><dd class="st">$VERSION</dd><dt>theme</dt><dd>void</dd><dt>components</dt><dd>$NCOMP</dd><dt>families</dt><dd>mono, term</dd><dt>license</dt><dd>AGPL-3.0-or-later</dd><dt>source</dt><dd><a href="$REPO">faustzero1/fz1-design_system</a></dd></dl>
+</div>
+</section>
 EOF
 
-for f in docs/0[1-6]-*.md; do
-	id=$(basename "$f" .md | sed 's/^[0-9]*-//')
-	section "$id" "$(sed -n '1s/^# //p' "$f")"
-	sed 1d "$f" | md
-	echo '</section>'
-done
-
-section tokens "TOKENS"
-echo '<p>Source of truth: <a href="tokens/tokens.json">tokens/tokens.json</a>. Load <a href="css/tokens.css">css/tokens.css</a> to get every token as a CSS variable.</p>'
-tokens_md | md
+exhibit palette "PALETTE" "Six neutrals, one red, and a muted green that only ever means ok. Red marks the one thing that matters on a screen."
+plates
+color_table
 echo '</section>'
 
-section components "COMPONENTS"
-echo '<p>Plain CSS in <a href="css/fz.css">css/fz.css</a>, no JavaScript. Every specimen below is the real markup.</p>'
-echo '<ul class="toc">'
-for c in $COMPONENTS; do printf '<li><a href="#c-%s">%s</a></li>\n' "$c" "$c"; done
-echo '</ul>'
+exhibit type "TYPE" "Two families on two surfaces: <code>mono</code> for the website, <code>term</code> for the rice and the terminal chrome. Each style below is set at its real size."
+families
+type_rows
+echo '</section>'
+
+exhibit scale "SCALE" "Four spacing steps, two border weights, square corners. A page is 70 characters wide and breaks once, at 600px."
+scale
+echo '</section>'
+
+exhibit marks "MARKS" "The mountain ridge, in vector for the web, in ASCII for the terminal."
+cat <<'EOF'
+<figure class="wall"><img src="assets/marks/lockup-rocky.svg" alt="The FaustZero.One ridge lockup" width="1160" height="190" loading="lazy"><figcaption>lockup-rocky.svg · 1.4 KB · closes every page</figcaption></figure>
+<div class="tiles">
+<figure class="tile"><img class="mk" src="assets/marks/mark-rocky.svg" alt="Two-peak mountain mark with a red left flank" width="340" height="212" loading="lazy"><figcaption>mark-rocky.svg · 0.7 KB</figcaption></figure>
+<figure class="tile">
+EOF
+ascii_ridge
+cat <<'EOF'
+<figcaption>ports/fastfetch/ridge.txt · $1 red, $2 ridge</figcaption></figure>
+<figure class="tile shot"><img src="assets/reference/fastfetch-x13.webp" alt="fastfetch in st on a ThinkPad X13 with the ASCII ridge as its logo, keys in red" width="760" height="272" loading="lazy"><figcaption>fastfetch on the X13, st with ports/Xresources</figcaption></figure>
+</div>
+EOF
+sed 1d docs/07-marks.md | md
+echo '</section>'
+
+exhibit components "COMPONENTS" "$NCOMP components in <code>css/fz.css</code>. Every frame runs the live markup. Open rules or markup under a frame for the spec and the source. Demo links inside a frame jump back to that frame."
+echo '<div class="frames">'
 for c in $COMPONENTS; do
 	d="components/$c"
-	printf '<h3 id="c-%s">%s</h3>\n<div class="specimen">\n' "$c" "$c"
-	cat "$d/example.html"
-	echo '</div>'
-	printf '<details><summary>[ markup ]</summary><pre><code>'
+	case "$WIDE" in *" $c "*) w=" w" ;; *) w="" ;; esac
+	printf '<article class="frame%s" id="c-%s">\n<header><h3>%s</h3><span class="p">./components/%s</span></header>\n<div class="stage">\n' "$w" "$c" "$c" "$c"
+	# demo links (href="#") jump back to their own frame instead of the page top
+	sed "s|href=\"#\"|href=\"#c-$c\"|g" "$d/example.html"
+	echo '</div><div class="notes">'
+	sed 1d "$d/README.md" | awk 'BEGIN { RS = "" } NR == 1' | md
+	echo '<details><summary>rules</summary>'
+	sed 1d "$d/README.md" | awk 'BEGIN { RS = ""; ORS = "\n\n" } NR > 1' | md
+	printf '</details>\n<details><summary>markup</summary><pre><code>'
 	esc < "$d/example.html"
-	echo '</code></pre></details>'
-	sed 1d "$d/README.md" | md
+	echo '</code></pre></details></div></article>'
+done
+echo '</div></section>'
+
+exhibit rules "RULES" "The doctrine behind every token and component. Read it before adding anything."
+for f in docs/0[1-6]-*.md; do
+	printf '<div class="doc" id="%s"><h3>%s</h3><div>\n' "$(basename "$f" .md | sed 's/^[0-9]*-//')" "$(sed -n '1s/^# //p' "$f")"
+	sed 1d "$f" | md
+	echo '</div></div>'
 done
 echo '</section>'
 
-for f in docs/07-*.md docs/08-*.md; do
-	id=$(basename "$f" .md | sed 's/^[0-9]*-//')
-	section "$id" "$(sed -n '1s/^# //p' "$f")"
-	sed 1d "$f" | md
-	echo '</section>'
-done
+exhibit use "USE" "Two stylesheets, one class on the body."
+echo '<div class="use-grid">'
+sed 1d docs/08-use.md | md
+echo '</div></section>'
 
 cat <<EOF
 </main>
-<hr class="fz-rule">
-<footer class="fz-footer"><p><a href="https://faustzero.one/">FaustZero.One</a> | &copy; 2022 - $(date +%Y) Fauzi Ramadaniza</p>
+<footer class="foot g fz-footer">
+<p><a href="$SITE">FaustZero.One</a> | &copy; 2022 - $(date +%Y) Fauzi Ramadaniza</p>
 <p>Code, docs and marks licensed under <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0-or-later</a><br>Fonts: JetBrains Mono under <a href="fonts/OFL.txt">SIL OFL 1.1</a></p>
 <p>Source Code: <a href="$REPO">GitHub</a></p>
 <p class="fz-seal">Focus | We're All Gonna Make It Brah! &#128305;</p>
-<div class="lockup"><img src="assets/marks/lockup-rocky.svg" alt="Mountain ridge with one red flank"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
+<div class="lockup"><img src="assets/marks/lockup-rocky.svg" alt="" width="1160" height="190" loading="lazy"><p class="wm">FAUSTZERO.ONE</p><p class="mt">Keep Moving Forward.</p></div>
 </footer>
-</div>
 </body>
 </html>
 EOF

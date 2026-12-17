@@ -6,8 +6,8 @@
 
 **Type.** Two families, two surfaces:
 
-- `mono` — Courier New system stack. The website. Styles `title`, `body`, `small`, `seal`. Base 16px / 1.4, `-webkit-font-smoothing: none`.
-- `term` — JetBrains Mono (shipped, OFL). The rice and terminal-chrome components: `wordmark`, `code`, `bar`, `label`. On the website, use it only inside Pane, TagBar, ModeLine, BootLog and CommandButton.
+- `mono`: Courier New system stack. The website. Styles `title`, `body`, `small`, `seal`. Base 16px / 1.4, `-webkit-font-smoothing: none`.
+- `term`: JetBrains Mono (shipped, OFL). The rice and terminal-chrome components: `wordmark`, `code`, `bar`, `label`. On the website, use it only inside Pane, TagBar, ModeLine, BootLog and CommandButton.
 
 Headings are bold, UPPERCASE, letter-spacing −0.05em, and only 1.2rem: hierarchy comes from case and rules, not size. The `wordmark` is the opposite: wide-tracked (0.35em) red caps.
 
@@ -19,4 +19,4 @@ Headings are bold, UPPERCASE, letter-spacing −0.05em, and only 1.2rem: hierarc
 
 **States.** Hover = invert to `faust-red` fill + `on-red` text. Current page = 2px red underline. Active pane/tag = red border or underline. Disabled = `dim` text, no fill.
 
-**Imagery.** Rare. Photos go grayscale with raised contrast (`filter: grayscale(1) contrast(1.2)`), served as files, never base64-inlined. The mountain mark and lockup (Marks) are for wallpapers, splash screens and merch, not the site header — the SysHeader text block is the site's logo.
+**Imagery.** Rare. Photos go grayscale with raised contrast (`filter: grayscale(1) contrast(1.2)`), served as files, never base64-inlined. The mountain mark and lockup (Marks) are for wallpapers, splash screens and merch, not the site header: the SysHeader text block is the site's logo.
